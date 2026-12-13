@@ -97,7 +97,7 @@ function changeScene(box,id,url){
  box.dataset.index=id;
  let image=box.querySelector('[data-scene="'+id+'"]');
  if(!image){
-  image=new Image(); image.alt='';image.dataset.scene=id; image.src='assets/'+url+'.webp'; box.append(image);
+  image=new Image(); image.alt='';image.dataset.scene=id; image.src=''+url+'.webp'; box.append(image);
  }
  const show=()=>{
   if(box.dataset.index!==String(id))return;
@@ -159,7 +159,7 @@ function progress(){
   wave.querySelector('input').value=now;
  }
 }
-function loadAudio(){audio.src='assets/music/'+tracks[song].id+'.mp3'}
+function loadAudio(){audio.src=''+tracks[song].id+'.mp3'}
 let toast;
 function playAudio(){
  $('#message').textContent='';
@@ -176,7 +176,7 @@ function chooseTrack(i,play,sameToggles=true){
  song=(i+tracks.length)%tracks.length;
  const tr=tracks[song];
  audio.pause();audio.removeAttribute('src');audio.load();
- $$('.album').forEach(el=>el.src='assets/covers/'+tr.id+'.webp');
+ $$('.album').forEach(el=>el.src=''+tr.id+'.webp');
  $$('.song').forEach(el=>el.textContent=tr.title);
  $('#bpm').textContent=tr.bpm+' BPM';$('#count').textContent=two(song+1)+' / '+tracks.length;
  select.value=song;
@@ -204,7 +204,7 @@ for(let k=0;k<6;k++){
 }
 lanes.innerHTML=grid+'<g id="notes"></g>';
 const notes=$('#notes');
-const glint=(cx,y,upper)=>'<image href="assets/glint_'+(upper?'sky':'earth')+'.png" x="'+(cx-36)+'" y="'+(y-8)+'" width="72" height="16"/>';
+const glint=(cx,y,upper)=>'<image href="glint_'+(upper?'sky':'earth')+'.png" x="'+(cx-36)+'" y="'+(y-8)+'" width="72" height="16"/>';
 const beam=(a,b,c,d)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="#a1fae8" stroke-opacity=".64" stroke-width="13" stroke-linecap="round"/>';
 let phase=0,previous=0,visible=false,frame;
 function drawDemo(p){
@@ -217,10 +217,10 @@ function drawDemo(p){
  }else if(mode===1){
   const head=sky+536*p, turn=head-117, tail=turn-118;
   if(turn<earth&&head>sky)s+=beam(x(1),Math.max(sky,turn),x(1),Math.min(head,earth));
-  if(turn>=sky&&turn<=earth)s+=beam(x(1),turn,x(4),turn)+'<image href="assets/ray_mint_target.png" x="'+(x(4)-20)+'" y="'+(turn-20)+'" width="40" height="40"/>';
+  if(turn>=sky&&turn<=earth)s+=beam(x(1),turn,x(4),turn)+'<image href="ray_mint_target.png" x="'+(x(4)-20)+'" y="'+(turn-20)+'" width="40" height="40"/>';
   if(turn>=sky&&tail<earth)s+=beam(x(4),Math.max(tail,sky),x(4),Math.min(earth,turn));
   if(tail>=sky&&tail<=earth)s+='<path d="M388 '+tail+'h56m-56 6h56" stroke="#defefa" stroke-width="3"/>';
-  if(tail<earth)s+='<image href="assets/ray_mint_origin.png" x="'+(x(turn>earth?4:1)-30)+'" y="'+(Math.min(head,earth)-18)+'" width="60" height="37"/>';
+  if(tail<earth)s+='<image href="ray_mint_origin.png" x="'+(x(turn>earth?4:1)-30)+'" y="'+(Math.min(head,earth)-18)+'" width="60" height="37"/>';
  }else{
   for(const [a,b] of [[1,4],[4,1]]){
    const q=Math.max(0,Math.min(1,(sky+296*p-104)/154)),v=q*q*(3-2*q);
