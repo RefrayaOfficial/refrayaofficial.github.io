@@ -1,2 +1,2 @@
-# -refrayaofficial.github.io
+# refrayaofficial.github.io
 Refraya Official Website
