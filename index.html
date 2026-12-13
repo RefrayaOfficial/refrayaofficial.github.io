@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#141f37">
+  <meta name="description" content="Refraya · 折光之律，一款天地双向 12K 键盘音游。观看实机演示，探索三个章节，试听 Refraya Original 原声。">
+  <title>Refraya · 折光之律 — 官方网站</title>
+  <link rel="icon" href="assets/prism_mark.png">
+  <link rel="preload" as="image" href="assets/hall.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5L19.5 12 7 19.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M5 5l12 7-12 7zM17 5h2v14h-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="bili" viewBox="0 0 24 24"><path stroke-width="1.9" d="m6 2 3.5 4m8.5-4-3.5 4M5 6h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM8 12v3m8-3v3"/></symbol>
+  <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+</svg>
+<a href="#gameplay" class="skip" data-t="skip">跳转至游戏介绍</a>
+<header>
+  <a href="#home" class="brand" aria-label="Refraya"><img src="assets/prism_mark.png" width="43" height="43" alt="">Refraya</a>
+  <nav id="nav" data-label="navigation">
+    <a href="#home" data-t="home" aria-current="location">首页</a>
+    <a href="#gameplay" data-t="gameplay">玩法</a>
+    <a href="#chapters" data-t="chapters">章节</a>
+    <a href="#soundtrack" data-t="soundtrack">原声</a>
+    <a href="#release" data-t="release">发行信息</a>
+  </nav>
+  <div class="tools">
+    <a data-label="channel" href="https://space.bilibili.com/3747596535335394" target="_blank" rel="noopener noreferrer"><svg><use href="#bili"/></svg></a>
+    <button id="lang"><svg><use href="#world"/></svg><span>EN</span></button>
+    <button id="menu" aria-controls="nav" aria-expanded="false" data-label="menu"><i></i><i></i></button>
+  </div>
+</header>
+<main>
+  <section id="home" aria-labelledby="title">
+    <div class="scenery" aria-hidden="true"><img class="visible" fetchpriority="high" src="assets/hall.webp" alt=""></div>
+    <div class="hero">
+      <h1 id="title"><img src="assets/wordmark.png" width="790" height="244" alt="Refraya"><span>折光之律</span></h1>
+      <p data-t="tag">天地双向 12K 键盘音游</p>
+      <a class="watch" href="https://www.bilibili.com/video/BV1WMyNzEEoz/" target="_blank" rel="noopener noreferrer">
+        <svg><use href="#play"/></svg><span data-t="watch">观看实机演示</span><svg><use href="#out"/></svg>
+      </a>
+      <a class="status" href="#release"><i class="gem"></i><span data-t="closed">封闭测试中</span><span>v0.3.1</span></a>
+    </div>
+    <div class="hero-foot">
+      <div class="mini">
+        <a href="#soundtrack" data-label="soundtrack"><img class="album" width="90" height="60" alt="" src="assets/covers/after-gravity.webp"></a>
+        <div><a class="song" href="#soundtrack">After Gravity</a><div class="wave"></div></div>
+        <button class="toggle" data-label="listen"><svg><use href="#play"/></svg></button>
+      </div>
+      <a class="scroll" href="#gameplay" data-label="skip"><span></span></a>
+      <div class="carousel">
+        <button data-label="prevScene" id="back"><svg class="reverse"><use href="#arrow"/></svg></button>
+        <span aria-live="polite" id="scene">01</span><i></i><span>03</span>
+        <button data-label="nextScene" id="forward"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="gameplay" class="section light">
+    <div class="wrap duo">
+      <div class="explain">
+        <p class="eyebrow" data-t="gameplay">玩法</p>
+        <h2 data-t="how">六列，天地双向</h2>
+        <p class="lead" data-t="intro"></p>
+        <div class="modes" role="group" data-label="mechanics">
+          <button aria-pressed="true">Glint</button><button aria-pressed="false">Ray</button><button aria-pressed="false">Lane Exchange</button>
+        </div>
+        <p class="description" id="detail" aria-live="polite"></p>
+      </div>
+      <figure class="demo">
+        <svg id="lanes" viewBox="0 0 580 410" aria-hidden="true"></svg>
+        <figcaption><span data-t="keys"></span><button id="motion" data-t="pauseDemo"></button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="chapters" class="section">
+    <div class="scenery" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-t="catalog"></p>
+      <div class="chapter-select" role="group" data-label="chapters">
+        <button aria-pressed="true">I<span data-t="c0"></span></button>
+        <button aria-pressed="false">II<span data-t="c1"></span></button>
+        <button aria-pressed="false">III<span data-t="c2"></span></button>
+      </div>
+      <div class="chapter-detail">
+        <h2 id="chapterName" aria-live="polite">Incidence</h2>
+        <ol id="tracks"></ol>
+      </div>
+    </div>
+  </section>
+  <section id="soundtrack" class="section light">
+    <div class="wrap duo">
+      <div class="art"><img class="album" src="assets/covers/after-gravity.webp" width="768" height="512" alt="" loading="lazy"></div>
+      <div class="deck">
+        <p class="eyebrow" data-t="ost"></p>
+        <h2 class="song" aria-live="polite">After Gravity</h2>
+        <p class="by">Refraya Original <span>·</span> <span id="bpm">108 BPM</span></p>
+        <div class="wave"></div>
+        <div class="timer"><span id="time">0:00</span><span data-t="clip"></span><span>0:24</span></div>
+        <div class="controls">
+          <button id="prev" data-label="prev"><svg class="reverse"><use href="#next"/></svg></button>
+          <button class="toggle" data-label="listen"><svg><use href="#play"/></svg></button>
+          <button id="nextTrack" data-label="next"><svg><use href="#next"/></svg></button>
+          <label class="pick"><span id="count">01 / 12</span><svg viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16"/></svg><select id="select" data-label="choose"></select></label>
+        </div>
+        <audio id="audio" preload="none"></audio>
+      </div>
+    </div>
+  </section>
+  <section id="release" class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-t="release"></p>
+      <h2>Closed Beta <span>v0.3.1</span></h2>
+      <p data-t="state"></p>
+      <p data-t="safety"></p>
+      <a class="channel" href="https://space.bilibili.com/3747596535335394" target="_blank" rel="noopener noreferrer"><svg><use href="#bili"/></svg><span data-t="channel"></span><svg><use href="#out"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#home"><img src="assets/prism_mark.png" width="37" height="37" alt="">Refraya</a><span><span data-t="credits">制作署名</span>　Refraya Original</span><a href="#home" data-label="top"><svg><use href="#arrow"/></svg></a></footer>
+<div role="status" id="message"></div>
+</body>
+</html>
