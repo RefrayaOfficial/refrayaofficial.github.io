@@ -210,3 +210,8 @@ footer .brand{font-size:24px}footer a:last-child{transform:rotate(-90deg);paddin
  .chapter-select button{min-width:0;font-size:20px;flex:1}
  .chapter-select button span{display:block;margin:5px 0 0;font-size:clamp(12px,3.3vw,16px)}
 }
+
+#owl-mirror:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:18px;line-height:1.6}
+#owl-mirror a{color:var(--ice);text-decoration:underline;text-underline-offset:5px;padding:5px 0}
+#owl-mirror a:hover,#owl-mirror a:focus-visible{color:white}
+#owl-mirror span{font-size:14px;color:#dce8f7}

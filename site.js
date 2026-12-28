@@ -17,6 +17,7 @@ const words = {
   ],
   catalog:'章节与曲目', c0:'入射',c1:'反射',c2:'折射',c3:'伊甸',
   state:'包含四章、16 首曲目和 65 张谱面。可离线游玩，无需注册。',
+  mirror:'Owl Verse 备用下载', mirrorHint:'中国大陆用户可尝试此镜像。',
   install:'完整解压 ZIP，打开 Refraya.exe 即可游玩。',
   credits:'制作署名',top:'返回顶部'
  },
@@ -34,6 +35,7 @@ const words = {
   ],
   catalog:'Chapters & tracks',c0:'Incidence',c1:'Reflection',c2:'Refraction',c3:'Eden',
   state:'Play 65 charts across four chapters and 16 tracks. Works offline, no account required.',
+  mirror:'Owl Verse mirror', mirrorHint:'Try this mirror if you’re in mainland China.',
   install:'Extract the entire ZIP, then open Refraya.exe to play.',
   credits:'Credits',top:'Back to top'
  }
