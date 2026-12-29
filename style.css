@@ -207,8 +207,9 @@ footer .brand{font-size:24px}footer a:last-child{transform:rotate(-90deg);paddin
 
 
 @media(max-width:670px){
- .chapter-select button{min-width:0;font-size:20px;flex:1}
- .chapter-select button span{display:block;margin:5px 0 0;font-size:clamp(12px,3.3vw,16px)}
+ .chapter-select{justify-content:flex-start;gap:0;overflow-x:auto;scrollbar-width:thin}
+ .chapter-select button{min-width:66px;font-size:20px;flex:0 0 20%}
+ .chapter-select button span{display:block;margin:5px 0 0;font-size:clamp(12px,3.3vw,16px);overflow-wrap:anywhere}
 }
 
 #owl-mirror:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:18px;line-height:1.6}
