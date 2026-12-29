@@ -46,8 +46,8 @@ const t=k=>words[language][k];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let mode=0, frozen=reduced.matches, chapter=0, scene=0;
 const chapters=['Incidence','Reflection','Refraction','Eden','Recollection'];
-const chapterScenes=['incidence','reflection','refraction','eden','hall'];
-const homeScenes=['hall','reflection','refraction','eden'];
+const chapterScenes=['incidence.webp','reflection.webp','refraction.webp','eden.webp','twilight-relics.jpg'];
+const homeScenes=['hall.webp','reflection.webp','refraction.webp','eden.webp'];
 const two=i=>String(i).padStart(2,'0');
 function label(el,value){el.setAttribute('aria-label',value);el.title=value}
 function setLanguage(){
@@ -84,7 +84,7 @@ function changeScene(box,id,url){
  box.dataset.index=id;
  let image=box.querySelector('[data-scene="'+id+'"]');
  if(!image){
-  image=new Image(); image.alt='';image.dataset.scene=id; image.src=''+url+'.webp'; box.append(image);
+  image=new Image(); image.alt='';image.dataset.scene=id; image.src=url; box.append(image);
  }
  const show=()=>{
   if(box.dataset.index!==String(id))return;

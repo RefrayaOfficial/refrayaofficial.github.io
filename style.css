@@ -93,6 +93,7 @@ figcaption{justify-content:space-between;color:#516783;margin-top:14px;font-size
 figcaption button{border-bottom:1px solid #7496b4}
 #chapters{background:#101e35;min-height:685px}
 #chapters .scenery:after{background:linear-gradient(90deg,#08162be8,#0c1a34ab 39%,#101d3312 85%),linear-gradient(0deg,#0b1d393d,transparent)}
+#chapters .scenery img[data-scene="4"]{object-fit:cover;object-position:center 38%}
 .chapter-select{margin:0;gap:30px;width:fit-content;border-color:#eff6ff4f}
 .chapter-select button{color:#c3d2e7;font-size:24px}
 .chapter-select button span{margin-left:10px;font-size:18px}
