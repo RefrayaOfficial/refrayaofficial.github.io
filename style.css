@@ -94,6 +94,7 @@ figcaption button{border-bottom:1px solid #7496b4}
 #chapters{background:#101e35;min-height:685px}
 #chapters .scenery:after{background:linear-gradient(90deg,#08162be8,#0c1a34ab 39%,#101d3312 85%),linear-gradient(0deg,#0b1d393d,transparent)}
 #chapters .scenery img[data-scene="4"]{object-fit:cover;object-position:center 38%}
+#chapters .scenery img[data-scene="5"]{object-position:center 55%}
 .chapter-select{margin:0;gap:30px;width:fit-content;border-color:#eff6ff4f}
 .chapter-select button{color:#c3d2e7;font-size:24px}
 .chapter-select button span{margin-left:10px;font-size:18px}
@@ -213,7 +214,4 @@ footer .brand{font-size:24px}footer a:last-child{transform:rotate(-90deg);paddin
  .chapter-select button span{display:block;margin:5px 0 0;font-size:clamp(12px,3.3vw,16px);overflow-wrap:anywhere}
 }
 
-#owl-mirror:not([hidden]){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:18px;line-height:1.6}
-#owl-mirror a{color:var(--ice);text-decoration:underline;text-underline-offset:5px;padding:5px 0}
-#owl-mirror a:hover,#owl-mirror a:focus-visible{color:white}
 #owl-mirror span{font-size:14px;color:#dce8f7}
