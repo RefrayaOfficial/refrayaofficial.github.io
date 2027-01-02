@@ -1,10 +1,73 @@
 'use strict';
-const tracks = [{"title":"After Gravity","levels":["IC","RF","RT"]},{"title":"Glass Prayer","levels":["IC","RF","RT","DS"]},{"title":"Crystal Silence","levels":["IC","RF","RT","AB"]},{"title":"Ultraviolet Dusk","levels":["IC","RF","RT","DS"]},{"title":"Iron Sun","levels":["IC","RF","RT"]},{"title":"Infinite Patch","levels":["IC","RF","RT","DS"]},{"title":"Deepfake Memory","levels":["IC","RF","RT","AB"]},{"title":"Fractured Owl","levels":["IC","RF","RT","DS","AB"]},{"title":"Alpha Dance","levels":["IC","RF","RT","DS"]},{"title":"Zero Theorem","levels":["IC","RF","RT","AB"]},{"title":"Asymptotic Ray","levels":["IC","RF","RT","DS"]},{"title":"Omega Confession","levels":["IC","RF","RT","DS","AB"]},{"title":"Locked Heaven","levels":["IC","RF","RT","DS"]},{"title":"Fluff Haze","levels":["IC","RF","RT","DS"]},{"title":"Vanishing God","levels":["IC","RF","RT","DS"]},{"title":"Offline Eden","levels":["IC","RF","RT","DS","AB"]},{"title":"Twilight Relics","levels":["IC","RF","RT","DS"]},{"title":"Burst Layer","levels":["IC","RF","RT","DS"]},{"title":"Unknown Implosion","levels":["IC","RF","RT","DS"]},{"title":"Pulse Deformation","levels":["IC","RF","RT","DS","AB"]},{"title":"Cynical Alloy","levels":["IC","RF","RT","DS"]},{"title":"Analog Ghost","levels":["IC","RF","RT","AB"]},{"title":"Starry Obsidian","levels":["IC","RF","RT","DS"]},{"title":"Cold Bloom","levels":["IC","RF","RT","DS"]}];
+const chapters=[
+ {name:'Incidence',scene:'incidence.webp',tracks:[
+  {title:'After Gravity',levels:['IC','RF','RT']},
+  {title:'Glass Prayer',levels:['IC','RF','RT','DS']},
+  {title:'Crystal Silence',levels:['IC','RF','RT','AB']},
+  {title:'Ultraviolet Dusk',levels:['IC','RF','RT','DS']}
+ ]},
+ {name:'Reflection',scene:'reflection.webp',tracks:[
+  {title:'Iron Sun',levels:['IC','RF','RT']},
+  {title:'Infinite Patch',levels:['IC','RF','RT','DS']},
+  {title:'Deepfake Memory',levels:['IC','RF','RT','AB']},
+  {title:'Fractured Owl',levels:['IC','RF','RT','DS','AB']}
+ ]},
+ {name:'Refraction',scene:'refraction.webp',tracks:[
+  {title:'Alpha Dance',levels:['IC','RF','RT','DS']},
+  {title:'Zero Theorem',levels:['IC','RF','RT','AB']},
+  {title:'Asymptotic Ray',levels:['IC','RF','RT','DS']},
+  {title:'Omega Confession',levels:['IC','RF','RT','DS','AB']}
+ ]},
+ {name:'Eden',scene:'eden.webp',tracks:[
+  {title:'Locked Heaven',levels:['IC','RF','RT','DS']},
+  {title:'Fluff Haze',levels:['IC','RF','RT','DS']},
+  {title:'Vanishing God',levels:['IC','RF','RT','DS']},
+  {title:'Offline Eden',levels:['IC','RF','RT','DS','AB']}
+ ]},
+ {name:'Recollection',scene:'twilight-relics.jpg',tracks:[
+  {title:'Twilight Relics',levels:['IC','RF','RT','DS']},
+  {title:'Burst Layer',levels:['IC','RF','RT','DS']},
+  {title:'Unknown Implosion',levels:['IC','RF','RT','DS']},
+  {title:'Pulse Deformation',levels:['IC','RF','RT','DS','AB']}
+ ]},
+ {name:'Upstream',scene:'sourceless-signal.jpg',tracks:[
+  {title:'Sourceless Signal',levels:['IC','RF','RT','DS']},
+  {title:'Memory Architecture',levels:['IC','RF','RT','DS']},
+  {title:'Hollow Aria',levels:['IC','RF','RT','DS']},
+  {title:'Critical Cascade',levels:['IC','RF','RT','DS']}
+ ]},
+ {name:'Residual Spring',scene:'lilac-inertia.jpg',tracks:[
+  {title:'Lilac Inertia',levels:['IC','RF','RT','DS']},
+  {title:'Monochrome Reverie',levels:['IC','RF','RT','DS']},
+  {title:'Yesterday,Unrendered',levels:['IC','RF','RT','DS','AB']},
+  {title:'Cynical Alloy',levels:['IC','RF','RT','DS']}
+ ]},
+ {name:'Seeking the Whale',scene:'inverted-night.jpg',tracks:[
+  {title:'Inverted Night',levels:['IC','RF','RT','DS']},
+  {title:'Fragile Mirage',levels:['IC','RF','RT','DS']},
+  {title:'Heresy Laser',levels:['IC','RF','RT','DS']},
+  {title:'Absolute Exception',levels:['IC','RF','RT','DS']}
+ ]},
+ {name:'Legacy I',scene:'mere-fancy.jpg',tracks:[
+  {title:'Mere Fancy',levels:['IC','RF','RT','DS','AB']},
+  {title:'Poison AND÷OR Affection',levels:['IC','RF','RT','DS','AB']},
+  {title:'Evanescent',levels:['IC','RF','RT','DS','AB']},
+  {title:'Exclusive Utopia',levels:['IC','RF','RT','DS','AB']},
+  {title:'ATHAZA',levels:['IC','RF','RT','DS','AB']},
+  {title:'Flamewall',levels:['IC','RF','RT','DS','AB']},
+  {title:'+ERABY+E CONNEC+10N',levels:['IC','RF','RT','DS','AB']}
+ ]},
+ {name:'Refraya Single',scene:'cold-bloom.jpg',tracks:[
+  {title:'Analog Ghost',levels:['IC','RF','RT','AB']},
+  {title:'Starry Obsidian',levels:['IC','RF','RT','DS']},
+  {title:'Cold Bloom',levels:['IC','RF','RT','DS']}
+ ]}
+];
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const words = {
  zh: {
-  page:'Refraya · 折光之律 — 官方网站', summary:'Refraya · 折光之律，天地双向 12K 键盘音游。免费下载 Windows x64 版，体验四章主线、追忆支线与 Refraya Single，共 24 首曲目和 98 张谱面。',
+  page:'Refraya · 折光之律 — 官方网站', summary:'Refraya · 折光之律，天地双向 12K 键盘音游。免费下载 Windows x64 版，体验五章主线、四条支线与 Refraya Single，共 42 首曲目和 178 张谱面。',
   skip:'前往游戏介绍', navigation:'主导航', home:'首页', gameplay:'玩法', chapters:'章节', release:'下载', menu:'导航菜单',
   tag:'天地双向 12K 键盘音游', watch:'查看玩法演示', download:'免费下载',
   prevScene:'上一幅场景', nextScene:'下一幅场景',
@@ -15,13 +78,14 @@ const words = {
    '按住 Ray 的起点，沿光带看向下一个空心折射节点。提前按住目标键，等节点交接后再松开原键。持续到双横线尾端到达判定线。',
    '在部分 DS、AB 谱面中，Glint 会沿弧线交换轨道。判定线和键位始终固定，跟随光迹，在最终落点按键。'
   ],
-  catalog:'章节与曲目', c0:'入射',c1:'反射',c2:'折射',c3:'伊甸',c4:'追忆',c5:'单曲',
-  state:'包含四章主线、追忆支线与 Refraya Single，共 24 首曲目和 98 张谱面。可离线游玩，无需注册。',
+  catalog:'章节与曲目', c0:'入射',c1:'反射',c2:'折射',c3:'伊甸',c4:'追忆',c5:'溯流',c6:'残春',c7:'寻鲸',c8:'Legacy I',c9:'单曲',
+  state:'包含五章主线、四条支线与 Refraya Single，共 42 首曲目和 178 张谱面。可离线游玩，无需注册。',
+  mirror:'Owl Verse 备用下载', mirrorHint:'中国大陆用户可尝试此镜像。',
   install:'完整解压 ZIP，打开 Refraya.exe 即可游玩。',
   credits:'制作署名',top:'返回顶部'
  },
  en:{
-  page:'Refraya — Official Website',summary:'Download Refraya for Windows x64 for free. Play 98 charts across 24 tracks, including four main chapters, the Recollection side story, and Refraya Single.',
+  page:'Refraya — Official Website',summary:'Download Refraya for Windows x64 for free. Play 178 charts across 42 tracks, including five main chapters, four side stories, and Refraya Single.',
   skip:'Skip to gameplay',navigation:'Main navigation',home:'Home',gameplay:'Gameplay',chapters:'Chapters',release:'Download',menu:'Navigation menu',
   tag:'A dual-direction 12-key rhythm game',watch:'Gameplay demo',download:'Free download',
   prevScene:'Previous scene',nextScene:'Next scene',
@@ -32,8 +96,9 @@ const words = {
    'Hold the start of a Ray and look ahead to the hollow Refraction node. Hold the next key early, then release the first after the handoff. Keep holding until the double bar reaches the line.',
    'On selected DS and AB charts, Glints curve across lanes. The keys and judgment lines stay fixed. Follow the trail and play the key where the note lands.'
   ],
-  catalog:'Chapters & tracks',c0:'Incidence',c1:'Reflection',c2:'Refraction',c3:'Eden',c4:'Recollection',c5:'Singles',
-  state:'Play 98 charts across 24 tracks, including four main chapters, the Recollection side story, and Refraya Single. Works offline, no account required.',
+  catalog:'Chapters & tracks',c0:'Incidence',c1:'Reflection',c2:'Refraction',c3:'Eden',c4:'Recollection',c5:'Upstream',c6:'Residual Spring',c7:'Seeking the Whale',c8:'Legacy I',c9:'Singles',
+  state:'Play 178 charts across 42 tracks, including five main chapters, four side stories, and Refraya Single. Works offline, no account required.',
+  mirror:'Owl Verse mirror', mirrorHint:'Try this mirror if you’re in mainland China.',
   install:'Extract the entire ZIP, then open Refraya.exe to play.',
   credits:'Credits',top:'Back to top'
  }
@@ -43,8 +108,6 @@ try{language=localStorage.getItem('refraya.language')==='en'?'en':'zh'}catch{}
 const t=k=>words[language][k];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let mode=0, frozen=reduced.matches, chapter=0, scene=0;
-const chapters=['Incidence','Reflection','Refraction','Eden','Recollection','Refraya Single'];
-const chapterScenes=['incidence.webp','reflection.webp','refraction.webp','eden.webp','twilight-relics.jpg','cold-bloom.jpg'];
 const homeScenes=['hall.webp','reflection.webp','refraction.webp','eden.webp'];
 const two=i=>String(i).padStart(2,'0');
 function label(el,value){el.setAttribute('aria-label',value);el.title=value}
@@ -82,7 +145,7 @@ function changeScene(box,id,url){
  box.dataset.index=id;
  let image=box.querySelector('[data-scene="'+id+'"]');
  if(!image){
-  image=new Image(); image.alt='';image.dataset.scene=id; image.src=url; box.append(image);
+  image=new Image(); image.alt='';image.dataset.scene=id; image.src=''+url; box.append(image);
  }
  const show=()=>{
   if(box.dataset.index!==String(id))return;
@@ -103,9 +166,10 @@ const chapterButtons=$$('.chapter-select button');
 function chooseChapter(i){
  chapter=i;
  chapterButtons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===i)));
- changeScene($('#chapters .scenery'),i,chapterScenes[i]);
- $('#chapterName').textContent=chapters[i];
- $('#tracks').innerHTML=tracks.slice(i*4,i*4+4).map((row,k)=>
+ const selected=chapters[i];
+ changeScene($('#chapters .scenery'),i,selected.scene);
+ $('#chapterName').textContent=selected.name;
+ $('#tracks').innerHTML=selected.tracks.map((row,k)=>
   '<li><em>'+two(k+1)+'</em><b>'+row.title+'</b><small>'+row.levels.join(' · ')+'</small></li>').join('');
 }
 chapterButtons.forEach((btn,i)=>btn.onclick=()=>chooseChapter(i));
