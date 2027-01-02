@@ -49,13 +49,13 @@ const chapters=[
   {title:'Absolute Exception',levels:['IC','RF','RT','DS']}
  ]},
  {name:'Legacy I',scene:'mere-fancy.jpg',tracks:[
-  {title:'Mere Fancy',levels:['IC','RF','RT','DS','AB']},
-  {title:'Poison AND÷OR Affection',levels:['IC','RF','RT','DS','AB']},
-  {title:'Evanescent',levels:['IC','RF','RT','DS','AB']},
-  {title:'Exclusive Utopia',levels:['IC','RF','RT','DS','AB']},
-  {title:'ATHAZA',levels:['IC','RF','RT','DS','AB']},
-  {title:'Flamewall',levels:['IC','RF','RT','DS','AB']},
-  {title:'+ERABY+E CONNEC+10N',levels:['IC','RF','RT','DS','AB']}
+  {title:'Mere Fancy',artist:'LeaF',levels:['IC','RF','RT','DS','AB']},
+  {title:'Poison AND÷OR Affection',artist:'LeaF',levels:['IC','RF','RT','DS','AB']},
+  {title:'Evanescent',artist:'LeaF',levels:['IC','RF','RT','DS','AB']},
+  {title:'Exclusive Utopia',artist:'LeaF',levels:['IC','RF','RT','DS','AB']},
+  {title:'ATHAZA',artist:'Camellia',levels:['IC','RF','RT','DS','AB']},
+  {title:'Flamewall',artist:'Camellia',levels:['IC','RF','RT','DS','AB']},
+  {title:'+ERABY+E CONNEC+10N',artist:'Camellia',levels:['IC','RF','RT','DS','AB']}
  ]},
  {name:'Refraya Single',scene:'cold-bloom.jpg',tracks:[
   {title:'Analog Ghost',levels:['IC','RF','RT','AB']},
@@ -79,6 +79,7 @@ const words = {
    '在部分 DS、AB 谱面中，Glint 会沿弧线交换轨道。判定线和键位始终固定，跟随光迹，在最终落点按键。'
   ],
   catalog:'章节与曲目', c0:'入射',c1:'反射',c2:'折射',c3:'伊甸',c4:'追忆',c5:'溯流',c6:'残春',c7:'寻鲸',c8:'Legacy I',c9:'单曲',
+  artist:'曲师',
   state:'包含五章主线、四条支线与 Refraya Single，共 42 首曲目和 178 张谱面。可离线游玩，无需注册。',
   mirror:'Owl Verse 备用下载', mirrorHint:'中国大陆用户可尝试此镜像。',
   install:'完整解压 ZIP，打开 Refraya.exe 即可游玩。',
@@ -97,6 +98,7 @@ const words = {
    'On selected DS and AB charts, Glints curve across lanes. The keys and judgment lines stay fixed. Follow the trail and play the key where the note lands.'
   ],
   catalog:'Chapters & tracks',c0:'Incidence',c1:'Reflection',c2:'Refraction',c3:'Eden',c4:'Recollection',c5:'Upstream',c6:'Residual Spring',c7:'Seeking the Whale',c8:'Legacy I',c9:'Singles',
+  artist:'Artist',
   state:'Play 178 charts across 42 tracks, including five main chapters, four side stories, and Refraya Single. Works offline, no account required.',
   mirror:'Owl Verse mirror', mirrorHint:'Try this mirror if you’re in mainland China.',
   install:'Extract the entire ZIP, then open Refraya.exe to play.',
@@ -121,6 +123,7 @@ function setLanguage(){
  label($('#lang'),language==='zh'?'Switch to English':'切换至简体中文');
  $('#detail').textContent=t('details')[mode];
  $('#motion').textContent=t(frozen?'resumeDemo':'pauseDemo');
+ if($('#tracks').children.length)chooseChapter(chapter);
 }
 $('#lang').onclick=()=>{
  language=language==='zh'?'en':'zh';
@@ -170,7 +173,9 @@ function chooseChapter(i){
  changeScene($('#chapters .scenery'),i,selected.scene);
  $('#chapterName').textContent=selected.name;
  $('#tracks').innerHTML=selected.tracks.map((row,k)=>
-  '<li><em>'+two(k+1)+'</em><b>'+row.title+'</b><small>'+row.levels.join(' · ')+'</small></li>').join('');
+  '<li><em>'+two(k+1)+'</em><span class="track-title"><b>'+row.title+'</b>'+
+  (row.artist?'<small class="track-artist">'+t('artist')+' · '+row.artist+'</small>':'')+
+  '</span><small class="track-levels">'+row.levels.join(' · ')+'</small></li>').join('');
 }
 chapterButtons.forEach((btn,i)=>btn.onclick=()=>chooseChapter(i));
 

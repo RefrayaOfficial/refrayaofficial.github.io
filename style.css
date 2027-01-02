@@ -105,9 +105,11 @@ figcaption button{border-bottom:1px solid #7496b4}
 #chapterName{font-size:clamp(60px,6vw,96px)}
 #tracks{margin-top:34px;list-style:none;padding:0}
 #tracks li{display:flex;align-items:center;text-align:left;width:100%;gap:20px;padding:16px 6px;border-bottom:1px solid #cee3ff3d;color:#f7faff}
-#tracks b{font:22px/1.4 var(--serif)}
-#tracks em,#tracks small{font:14px/1.4 Georgia;color:#d4eaff;letter-spacing:.07em}
-#tracks small{margin-left:auto;font:13px/1 "Segoe UI",sans-serif}
+#tracks .track-title{display:grid;gap:1px;min-width:0;flex:1}
+#tracks .track-title b{font:22px/1.4 var(--serif)}
+#tracks em,#tracks .track-levels{font:14px/1.4 Georgia;color:#d4eaff;letter-spacing:.07em}
+#tracks .track-levels{margin-left:auto;font:13px/1 "Segoe UI",sans-serif}
+#tracks .track-artist{color:#b6cbe4;font:11px/1.35 "Segoe UI",sans-serif;letter-spacing:.04em}
 #release{background:#13223e url(hall.webp) center 42% / cover}
 #release:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1a31e0,#101e38bf 43%,#17284838);z-index:-1}
 #release h2 span{font-size:.55em;letter-spacing:.02em;color:var(--ice)}
@@ -184,23 +186,23 @@ footer .brand{font-size:24px}footer a:last-child{transform:rotate(-90deg);paddin
  .chapter-select button{font-size:19px}
  :lang(en) .chapter-select button span{display:block;margin:4px 0 0}
  #chapterName{font-size:51px}
- #tracks{margin-top:24px}#tracks b{font-size:19px}#tracks li{gap:10px;padding:16px 0}
- #tracks em,#tracks small{font-size:12px;white-space:nowrap}
+ #tracks{margin-top:24px}#tracks .track-title b{font-size:19px}#tracks li{gap:10px;padding:16px 0}
+ #tracks em,#tracks .track-levels{font-size:12px;white-space:nowrap}
  #release:before{background:#0d1a31bc}#release p:not(.eyebrow){max-width:100%}
  footer{height:90px;font-size:12px}footer .brand{font-size:0}footer a:last-child{padding-right:0}
 }
 @media(max-width:510px){
  #tracks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 12px;padding:12px 0}
- #tracks em{grid-row:1/3}
- #tracks small{grid-column:2;margin:0;font-size:11px;color:#c4d7ed;letter-spacing:.12em}
- #tracks b{grid-column:2}
+ #tracks em{grid-column:1;grid-row:1/3}
+ #tracks .track-title{grid-column:2;grid-row:1}
+ #tracks .track-levels{grid-column:2;grid-row:2;margin:0;font-size:11px;color:#c4d7ed;letter-spacing:.12em}
  #chapters{padding-top:96px}
  
 }
 @media(max-width:375px){
  .carousel i{width:14px}.carousel{gap:3px}.hero{width:82vw}
  .tools{gap:9px}
- #tracks li{gap:8px}#tracks b{font-size:17px}
+ #tracks li{gap:8px}#tracks .track-title b{font-size:17px}
  .modes{gap:17px}.modes button{font-size:17px}
 }
 @media(orientation:landscape) and (max-height:670px) and (min-width:671px){
